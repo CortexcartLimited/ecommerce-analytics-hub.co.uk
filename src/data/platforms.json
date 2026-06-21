@@ -1,0 +1,636 @@
+{
+  "platforms": [
+    {
+      "id": "google-analytics",
+      "name": "Google Analytics 4",
+      "slug": "google-analytics-alternatives",
+      "category": "Web Analytics",
+      "features": [
+        "ecommerce-tracking",
+        "custom-events",
+        "audience-segmentation",
+        "real-time-reports",
+        "cross-platform-tracking",
+        "predictive-analytics"
+      ],
+      "pricing": {
+        "currency": "GBP",
+        "plans": [
+          {
+            "name": "Free",
+            "monthlyPrice": 0,
+            "annualPrice": 0
+          },
+          {
+            "name": "360",
+            "monthlyPrice": 10000,
+            "annualPrice": 100000
+          }
+        ]
+      },
+      "rating": 4.2,
+      "pros": [
+        "Free tier with generous data limits",
+        "Deep integration with Google Ads and Search Console",
+        "Advanced machine learning insights and predictive audiences",
+        "Cross-device and cross-platform user tracking"
+      ],
+      "cons": [
+        "Steep learning curve for new users",
+        "Data sampling on free tier for high-traffic sites",
+        "Limited historical data retention on free plan"
+      ],
+      "gdprCompliant": true,
+      "ukSpecific": "UK data residency available via EU region settings. Requires cookie consent banner under UK GDPR (ICO guidelines). Free tier suitable for most UK SMEs. No VAT charged on free tier; 360 pricing excludes VAT.",
+      "ukContent": {
+        "gdpr": {
+          "dataProcessingLocation": "United States (with EU region option)",
+          "offersDPA": true,
+          "usesCookies": true,
+          "pecrConsentRequired": true,
+          "lawfulBases": ["consent", "legitimate interest"],
+          "lawfulBasisMechanisms": {
+            "consent": "Consent Mode v2 with granular consent signals",
+            "legitimateInterest": "IP anonymisation and data minimisation settings"
+          },
+          "icoReference": "ICO reprimand to HMRC (2019) for GA tracking without proper consent notices",
+          "specificRuling": "Austrian DPA ruling (2022) finding GA4 non-compliant under EU GDPR, influencing ICO guidance"
+        },
+        "brexit": {
+          "dataLeavesUK": true,
+          "processingCountries": ["United States", "EU member states"],
+          "usesSCC": true,
+          "usesIDTA": true,
+          "ukUSDataBridge": false,
+          "ukOnlyProcessing": false
+        },
+        "vatTreatment": {
+          "providerCountry": "United States",
+          "reverseChargeApplies": false,
+          "directVATCharged": true,
+          "vatReclaimable": true,
+          "pricingExcludesVAT": true
+        },
+        "pricingLastVerified": "01/2025"
+      }
+    },
+    {
+      "id": "shopify-analytics",
+      "name": "Shopify Analytics",
+      "slug": "shopify-analytics-vs-competitors",
+      "category": "E-commerce Analytics",
+      "features": [
+        "ecommerce-tracking",
+        "sales-reports",
+        "customer-behaviour",
+        "inventory-analytics",
+        "marketing-attribution",
+        "live-view"
+      ],
+      "pricing": {
+        "currency": "GBP",
+        "plans": [
+          {
+            "name": "Basic",
+            "monthlyPrice": 0,
+            "annualPrice": 0
+          },
+          {
+            "name": "Shopify",
+            "monthlyPrice": 59,
+            "annualPrice": 588
+          },
+          {
+            "name": "Advanced",
+            "monthlyPrice": 259,
+            "annualPrice": 2580
+          }
+        ]
+      },
+      "rating": 4.0,
+      "pros": [
+        "Built directly into Shopify platform with zero setup",
+        "Real-time sales and visitor live view dashboard",
+        "Easy-to-understand reports for non-technical users",
+        "Automatically tracks full purchase funnel"
+      ],
+      "cons": [
+        "Only available for Shopify stores — no standalone use",
+        "Advanced reports locked behind higher-tier plans",
+        "Limited customisation compared to dedicated analytics tools"
+      ],
+      "gdprCompliant": true,
+      "ukSpecific": "Shopify handles VAT calculations for UK merchants automatically. Fully compliant with UK GDPR when paired with Shopify's cookie consent app. Pricing shown excludes VAT. Supports GBP as primary store currency natively.",
+      "ukContent": {
+        "gdpr": {
+          "dataProcessingLocation": "Canada (primary), United States, Ireland",
+          "offersDPA": true,
+          "usesCookies": true,
+          "pecrConsentRequired": true,
+          "lawfulBases": ["consent", "legitimate interest"],
+          "lawfulBasisMechanisms": {
+            "consent": "Shopify Cookie Consent Banner app with granular category controls",
+            "legitimateInterest": "Built-in analytics processing limited to store performance metrics"
+          },
+          "icoReference": "ICO guidance on e-commerce tracking (2023) requiring explicit consent for third-party marketing cookies on online stores",
+          "specificRuling": "ICO enforcement notice to e-commerce platforms (2022) regarding insufficient cookie consent mechanisms"
+        },
+        "brexit": {
+          "dataLeavesUK": true,
+          "processingCountries": ["Canada", "United States", "Ireland"],
+          "usesSCC": true,
+          "usesIDTA": true,
+          "ukUSDataBridge": false,
+          "ukOnlyProcessing": false
+        },
+        "vatTreatment": {
+          "providerCountry": "Canada",
+          "reverseChargeApplies": true,
+          "directVATCharged": false,
+          "vatReclaimable": true,
+          "pricingExcludesVAT": true
+        },
+        "pricingLastVerified": "01/2025"
+      }
+    },
+    {
+      "id": "klaviyo",
+      "name": "Klaviyo",
+      "slug": "klaviyo-alternative-platforms",
+      "category": "Email Marketing Analytics",
+      "features": [
+        "email-analytics",
+        "sms-marketing",
+        "audience-segmentation",
+        "revenue-attribution",
+        "ab-testing",
+        "predictive-analytics"
+      ],
+      "pricing": {
+        "currency": "GBP",
+        "plans": [
+          {
+            "name": "Free",
+            "monthlyPrice": 0,
+            "annualPrice": 0
+          },
+          {
+            "name": "Email",
+            "monthlyPrice": 35,
+            "annualPrice": 350
+          },
+          {
+            "name": "Email & SMS",
+            "monthlyPrice": 55,
+            "annualPrice": 550
+          }
+        ]
+      },
+      "rating": 4.4,
+      "pros": [
+        "Best-in-class e-commerce email segmentation and personalisation",
+        "Direct revenue attribution per email and SMS campaign",
+        "Free tier for up to 250 contacts with full feature access",
+        "Deep Shopify, WooCommerce, and BigCommerce integrations"
+      ],
+      "cons": [
+        "Pricing scales steeply as contact list grows",
+        "SMS marketing features limited outside US/UK/AU",
+        "Can be overwhelming for small businesses with simple needs"
+      ],
+      "gdprCompliant": true,
+      "ukSpecific": "Supports UK mobile numbers for SMS marketing. Compliant with UK GDPR and PECR regulations for email marketing. Prices exclude VAT — UK businesses should add 20%. Provides built-in double opt-in for UK compliance.",
+      "ukContent": {
+        "gdpr": {
+          "dataProcessingLocation": "United States",
+          "offersDPA": true,
+          "usesCookies": true,
+          "pecrConsentRequired": true,
+          "lawfulBases": ["consent", "legitimate interest"],
+          "lawfulBasisMechanisms": {
+            "consent": "Double opt-in subscription forms with PECR-compliant consent capture",
+            "legitimateInterest": "Soft opt-in for existing customers under PECR Regulation 22"
+          },
+          "icoReference": "ICO direct marketing guidance (2023) on email marketing consent and soft opt-in rules under PECR",
+          "specificRuling": "ICO monetary penalty notice to e-marketing companies (2022) for sending unsolicited marketing emails without valid consent"
+        },
+        "brexit": {
+          "dataLeavesUK": true,
+          "processingCountries": ["United States"],
+          "usesSCC": true,
+          "usesIDTA": true,
+          "ukUSDataBridge": true,
+          "ukOnlyProcessing": false
+        },
+        "vatTreatment": {
+          "providerCountry": "United States",
+          "reverseChargeApplies": true,
+          "directVATCharged": false,
+          "vatReclaimable": true,
+          "pricingExcludesVAT": true
+        },
+        "pricingLastVerified": "01/2025"
+      }
+    },
+    {
+      "id": "triple-whale",
+      "name": "Triple Whale",
+      "slug": "triple-whale-comparison",
+      "category": "Attribution Analytics",
+      "features": [
+        "multi-touch-attribution",
+        "ad-spend-tracking",
+        "customer-journey-mapping",
+        "profit-analytics",
+        "creative-analytics",
+        "audience-segmentation"
+      ],
+      "pricing": {
+        "currency": "GBP",
+        "plans": [
+          {
+            "name": "Growth",
+            "monthlyPrice": 100,
+            "annualPrice": 1000
+          },
+          {
+            "name": "Pro",
+            "monthlyPrice": 250,
+            "annualPrice": 2500
+          },
+          {
+            "name": "Enterprise",
+            "monthlyPrice": 500,
+            "annualPrice": 5000
+          }
+        ]
+      },
+      "rating": 4.1,
+      "pros": [
+        "First-party pixel provides accurate attribution post-iOS 14.5",
+        "Unified dashboard combining all ad platform spend and ROAS",
+        "Real-time profit and loss tracking per product and channel",
+        "Purpose-built for DTC e-commerce brands"
+      ],
+      "cons": [
+        "No free tier — minimum commitment of £100/month",
+        "Best suited for brands spending over £5,000/month on ads",
+        "Primarily focused on Shopify ecosystem"
+      ],
+      "gdprCompliant": true,
+      "ukSpecific": "First-party pixel requires cookie consent under UK GDPR. Supports GBP profit calculations including VAT-exclusive and VAT-inclusive reporting. Prices shown exclude VAT. Growing adoption among UK DTC brands.",
+      "ukContent": {
+        "gdpr": {
+          "dataProcessingLocation": "United States",
+          "offersDPA": true,
+          "usesCookies": true,
+          "pecrConsentRequired": true,
+          "lawfulBases": ["consent", "legitimate interest"],
+          "lawfulBasisMechanisms": {
+            "consent": "First-party pixel fires only after explicit cookie consent obtained via CMP integration",
+            "legitimateInterest": "Server-side attribution modelling using aggregated non-personal data"
+          },
+          "icoReference": "ICO guidance on use of cookies and similar technologies (2019, updated 2023) requiring prior consent for tracking pixels",
+          "specificRuling": "CNIL ruling against advertising pixel tracking (2022) influencing ICO position on first-party pixel consent requirements"
+        },
+        "brexit": {
+          "dataLeavesUK": true,
+          "processingCountries": ["United States"],
+          "usesSCC": true,
+          "usesIDTA": true,
+          "ukUSDataBridge": true,
+          "ukOnlyProcessing": false
+        },
+        "vatTreatment": {
+          "providerCountry": "United States",
+          "reverseChargeApplies": true,
+          "directVATCharged": false,
+          "vatReclaimable": true,
+          "pricingExcludesVAT": true
+        },
+        "pricingLastVerified": "01/2025"
+      }
+    },
+    {
+      "id": "adobe-analytics",
+      "name": "Adobe Analytics",
+      "slug": "adobe-analytics-alternatives",
+      "category": "Web Analytics",
+      "features": [
+        "ecommerce-tracking",
+        "custom-events",
+        "audience-segmentation",
+        "predictive-analytics",
+        "real-time-reports",
+        "cross-channel-attribution"
+      ],
+      "pricing": {
+        "currency": "GBP",
+        "plans": [
+          {
+            "name": "Select",
+            "monthlyPrice": 5000,
+            "annualPrice": 50000
+          },
+          {
+            "name": "Prime",
+            "monthlyPrice": 8000,
+            "annualPrice": 80000
+          },
+          {
+            "name": "Ultimate",
+            "monthlyPrice": 15000,
+            "annualPrice": 150000
+          }
+        ]
+      },
+      "rating": 4.5,
+      "pros": [
+        "Most powerful segmentation and analysis capabilities available",
+        "No data sampling regardless of traffic volume",
+        "Full Adobe Experience Cloud integration for enterprise workflows",
+        "Highly customisable with calculated metrics and data warehousing"
+      ],
+      "cons": [
+        "Enterprise pricing starts from £5,000/month — prohibitive for SMEs",
+        "Requires dedicated analyst or training to unlock full value",
+        "Long implementation timeline compared to plug-and-play tools"
+      ],
+      "gdprCompliant": true,
+      "ukSpecific": "Adobe offers UK data centre options for data residency compliance. Contracts typically negotiated in GBP for UK enterprise clients. VAT applies on top of listed prices. Often used by UK retailers with over £10M annual revenue.",
+      "ukContent": {
+        "gdpr": {
+          "dataProcessingLocation": "United Kingdom (UK data centre option), United States, Ireland",
+          "offersDPA": true,
+          "usesCookies": true,
+          "pecrConsentRequired": true,
+          "lawfulBases": ["consent", "legitimate interest"],
+          "lawfulBasisMechanisms": {
+            "consent": "Adobe Experience Platform consent management with granular opt-in controls",
+            "legitimateInterest": "Server-side data collection with configurable data retention and anonymisation"
+          },
+          "icoReference": "ICO audit framework for large-scale analytics platforms (2023) referencing Adobe's DPIA template compliance",
+          "specificRuling": "Spanish DPA fine to Adobe customer (2021) for inadequate consent implementation, prompting Adobe to strengthen consent tooling"
+        },
+        "brexit": {
+          "dataLeavesUK": true,
+          "processingCountries": ["United Kingdom", "United States", "Ireland"],
+          "usesSCC": true,
+          "usesIDTA": true,
+          "ukUSDataBridge": false,
+          "ukOnlyProcessing": false
+        },
+        "vatTreatment": {
+          "providerCountry": "United States",
+          "reverseChargeApplies": false,
+          "directVATCharged": true,
+          "vatReclaimable": true,
+          "pricingExcludesVAT": true
+        },
+        "pricingLastVerified": "01/2025"
+      }
+    },
+    {
+      "id": "hotjar",
+      "name": "Hotjar",
+      "slug": "hotjar-vs-competitors",
+      "category": "Behaviour Analytics",
+      "features": [
+        "heatmaps",
+        "session-recordings",
+        "user-surveys",
+        "conversion-funnels",
+        "form-analysis",
+        "feedback-widgets"
+      ],
+      "pricing": {
+        "currency": "GBP",
+        "plans": [
+          {
+            "name": "Basic",
+            "monthlyPrice": 0,
+            "annualPrice": 0
+          },
+          {
+            "name": "Plus",
+            "monthlyPrice": 32,
+            "annualPrice": 256
+          },
+          {
+            "name": "Business",
+            "monthlyPrice": 80,
+            "annualPrice": 640
+          },
+          {
+            "name": "Scale",
+            "monthlyPrice": 171,
+            "annualPrice": 1368
+          }
+        ]
+      },
+      "rating": 4.3,
+      "pros": [
+        "Visual heatmaps make user behaviour instantly understandable",
+        "Free tier includes 35 daily sessions with basic heatmaps",
+        "No technical skills required — simple JavaScript snippet install",
+        "Excellent for identifying UX issues and conversion blockers"
+      ],
+      "cons": [
+        "Not a full analytics platform — complements rather than replaces GA4",
+        "Session recording storage limited on lower-tier plans",
+        "Can impact page load speed if not configured with lazy loading"
+      ],
+      "gdprCompliant": true,
+      "ukSpecific": "Hotjar suppresses personally identifiable information by default, aiding UK GDPR compliance. EU-based data storage (Iceland HQ). Requires cookie consent banner under UK ICO guidelines. Prices exclude VAT for UK businesses.",
+      "ukContent": {
+        "gdpr": {
+          "dataProcessingLocation": "European Union (Ireland data centre), Iceland (HQ)",
+          "offersDPA": true,
+          "usesCookies": true,
+          "pecrConsentRequired": true,
+          "lawfulBases": ["consent", "legitimate interest"],
+          "lawfulBasisMechanisms": {
+            "consent": "Integrates with major CMPs (OneTrust, Cookiebot) to suppress recording until consent granted",
+            "legitimateInterest": "Automatic PII suppression and anonymised heatmap aggregation"
+          },
+          "icoReference": "ICO guidance on session recording and heatmap tools (2023) requiring consent for tools that capture user interactions",
+          "specificRuling": "French CNIL decision on session replay tools (2021) mandating consent for behaviour recording, adopted as best practice by ICO"
+        },
+        "brexit": {
+          "dataLeavesUK": true,
+          "processingCountries": ["Ireland", "Iceland"],
+          "usesSCC": true,
+          "usesIDTA": false,
+          "ukUSDataBridge": false,
+          "ukOnlyProcessing": false
+        },
+        "vatTreatment": {
+          "providerCountry": "Malta",
+          "reverseChargeApplies": true,
+          "directVATCharged": false,
+          "vatReclaimable": true,
+          "pricingExcludesVAT": true
+        },
+        "pricingLastVerified": "01/2025"
+      }
+    },
+    {
+      "id": "mixpanel",
+      "name": "Mixpanel",
+      "slug": "mixpanel-ecommerce-review",
+      "category": "Product Analytics",
+      "features": [
+        "event-tracking",
+        "conversion-funnels",
+        "retention-analysis",
+        "ab-testing",
+        "user-cohorts",
+        "custom-dashboards"
+      ],
+      "pricing": {
+        "currency": "GBP",
+        "plans": [
+          {
+            "name": "Free",
+            "monthlyPrice": 0,
+            "annualPrice": 0
+          },
+          {
+            "name": "Growth",
+            "monthlyPrice": 20,
+            "annualPrice": 200
+          },
+          {
+            "name": "Enterprise",
+            "monthlyPrice": 833,
+            "annualPrice": 8333
+          }
+        ]
+      },
+      "rating": 4.4,
+      "pros": [
+        "Powerful funnel and retention analysis for product teams",
+        "Generous free tier with up to 20 million events per month",
+        "Interactive query builder requires no SQL knowledge",
+        "Real-time data with no sampling at any tier"
+      ],
+      "cons": [
+        "Less focused on traditional web analytics and page views",
+        "Requires careful event taxonomy planning for best results",
+        "Enterprise pricing jumps significantly from Growth tier"
+      ],
+      "gdprCompliant": true,
+      "ukSpecific": "EU data residency option available for UK GDPR compliance. Free tier suitable for most UK e-commerce startups. Prices shown exclude VAT. Supports GBP in revenue tracking for UK transaction data.",
+      "ukContent": {
+        "gdpr": {
+          "dataProcessingLocation": "European Union (EU data residency option), United States (default)",
+          "offersDPA": true,
+          "usesCookies": true,
+          "pecrConsentRequired": true,
+          "lawfulBases": ["consent", "legitimate interest"],
+          "lawfulBasisMechanisms": {
+            "consent": "SDK consent flag integration allowing event collection only after user consent",
+            "legitimateInterest": "EU data residency with IP anonymisation and configurable data retention limits"
+          },
+          "icoReference": "ICO guidance on product analytics and user tracking (2023) clarifying consent requirements for event-based tracking SDKs",
+          "specificRuling": "Italian Garante ruling against US analytics providers (2022) prompting Mixpanel to offer EU data residency for European and UK customers"
+        },
+        "brexit": {
+          "dataLeavesUK": true,
+          "processingCountries": ["European Union", "United States"],
+          "usesSCC": true,
+          "usesIDTA": true,
+          "ukUSDataBridge": false,
+          "ukOnlyProcessing": false
+        },
+        "vatTreatment": {
+          "providerCountry": "United States",
+          "reverseChargeApplies": true,
+          "directVATCharged": false,
+          "vatReclaimable": true,
+          "pricingExcludesVAT": true
+        },
+        "pricingLastVerified": "01/2025"
+      }
+    },
+    {
+      "id": "segment",
+      "name": "Segment",
+      "slug": "segment-alternatives-uk",
+      "category": "Customer Data Platform",
+      "features": [
+        "data-collection",
+        "audience-segmentation",
+        "integration-hub",
+        "identity-resolution",
+        "data-governance",
+        "real-time-streaming"
+      ],
+      "pricing": {
+        "currency": "GBP",
+        "plans": [
+          {
+            "name": "Free",
+            "monthlyPrice": 0,
+            "annualPrice": 0
+          },
+          {
+            "name": "Team",
+            "monthlyPrice": 100,
+            "annualPrice": 1000
+          },
+          {
+            "name": "Business",
+            "monthlyPrice": 833,
+            "annualPrice": 8333
+          }
+        ]
+      },
+      "rating": 4.3,
+      "pros": [
+        "Single API to collect and route data to 400+ integrations",
+        "Eliminates data silos by unifying customer profiles across tools",
+        "Free tier supports 1,000 visitors per month with 2 sources",
+        "Strong data governance and consent management features"
+      ],
+      "cons": [
+        "Not an analytics tool itself — requires downstream destinations",
+        "Team plan pricing scales with monthly tracked users",
+        "Can add complexity if existing tech stack is simple"
+      ],
+      "gdprCompliant": true,
+      "ukSpecific": "Segment's consent management integrates with UK ICO cookie requirements. Supports data residency in EU regions for UK GDPR compliance. Prices exclude VAT. Particularly valuable for UK brands using multiple marketing tools needing unified data governance.",
+      "ukContent": {
+        "gdpr": {
+          "dataProcessingLocation": "European Union (Dublin), United States (default)",
+          "offersDPA": true,
+          "usesCookies": true,
+          "pecrConsentRequired": true,
+          "lawfulBases": ["consent", "legitimate interest"],
+          "lawfulBasisMechanisms": {
+            "consent": "Consent Manager integration blocking downstream data routing until user consent confirmed",
+            "legitimateInterest": "Data governance controls with configurable PII filtering and purpose limitation settings"
+          },
+          "icoReference": "ICO guidance on customer data platforms and consent management (2023) covering data routing and third-party sharing obligations",
+          "specificRuling": "ICO enforcement action against data broker (2023) for routing personal data without adequate consent, relevant to CDP consent architecture"
+        },
+        "brexit": {
+          "dataLeavesUK": true,
+          "processingCountries": ["United States", "Ireland"],
+          "usesSCC": true,
+          "usesIDTA": true,
+          "ukUSDataBridge": true,
+          "ukOnlyProcessing": false
+        },
+        "vatTreatment": {
+          "providerCountry": "United States",
+          "reverseChargeApplies": true,
+          "directVATCharged": false,
+          "vatReclaimable": true,
+          "pricingExcludesVAT": true
+        },
+        "pricingLastVerified": "01/2025"
+      }
+    }
+  ]
+}

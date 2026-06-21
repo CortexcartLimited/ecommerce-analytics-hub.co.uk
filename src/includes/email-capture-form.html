@@ -1,0 +1,50 @@
+<!-- Email Capture Form -->
+<section class="email-capture-section my-5" aria-label="Download free comparison guide">
+  <div class="card bg-light border-0 shadow-sm">
+    <div class="card-body p-4 p-md-5">
+      <h3 class="card-title h4 mb-2">Download Our Free Comparison Guide</h3>
+      <p class="text-muted mb-4">Get a comprehensive PDF guide comparing the top analytics platforms for UK e-commerce businesses — including pricing in GBP, feature breakdowns, GDPR compliance ratings, and expert recommendations tailored to your business size.</p>
+
+      <form id="emailCaptureForm" novalidate aria-describedby="emailCaptureGdpr">
+        <div class="mb-3">
+          <label for="emailCaptureInput" class="form-label">Email address</label>
+          <input
+            type="email"
+            class="form-control"
+            id="emailCaptureInput"
+            placeholder="Enter your email"
+            required
+            aria-required="true"
+            aria-describedby="emailCaptureHelp"
+            autocomplete="email"
+          >
+          <div id="emailCaptureHelp" class="form-text">We'll send the guide directly to your inbox.</div>
+          <div class="invalid-feedback" role="alert">Please enter a valid email address.</div>
+        </div>
+
+        <p id="emailCaptureGdpr" class="form-text text-muted small mb-3">
+          By submitting your email, you consent to receiving our comparison guide and occasional updates about analytics tools. You can unsubscribe at any time. See our <a href="/privacy-policy.html">Privacy Policy</a>.
+        </p>
+
+        <button type="submit" class="btn btn-primary fw-semibold" id="emailCaptureSubmit">
+          <span class="email-capture-btn-text">Get Free Guide</span>
+          <span class="email-capture-spinner d-none" role="status" aria-hidden="true">
+            <span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>
+            <span class="visually-hidden">Submitting...</span>
+            Sending...
+          </span>
+        </button>
+      </form>
+
+      <!-- Success message (hidden by default) -->
+      <div id="emailCaptureSuccess" class="alert alert-success mt-3 d-none" role="alert" aria-live="polite">
+        <strong>Thank you!</strong> Check your inbox — we've sent the comparison guide to your email address.
+      </div>
+
+      <!-- Error message (hidden by default) -->
+      <div id="emailCaptureError" class="alert alert-danger mt-3 d-none" role="alert" aria-live="polite">
+        <strong>Something went wrong.</strong> Please try again or contact us directly.
+      </div>
+    </div>
+  </div>
+</section>

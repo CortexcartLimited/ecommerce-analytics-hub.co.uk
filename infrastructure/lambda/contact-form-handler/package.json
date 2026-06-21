@@ -1,0 +1,11 @@
+{
+  "name": "contact-form-handler",
+  "version": "1.0.0",
+  "description": "Lambda handler for contact form and email capture submissions via SES",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "license": "UNLICENSED",
+  "private": true
+}

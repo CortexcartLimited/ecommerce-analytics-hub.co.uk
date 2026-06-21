@@ -1,0 +1,29 @@
+<!-- Exit-Intent Modal -->
+<div class="modal fade" id="exitIntentModal" tabindex="-1" aria-labelledby="exitIntentModalLabel" aria-describedby="exitIntentModalDescription" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exitIntentModalLabel">Before you go!</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close modal"></button>
+      </div>
+      <div class="modal-body">
+        <p id="exitIntentModalDescription" class="fw-bold fs-5 mb-3">Get our free UK E-commerce Analytics Comparison Guide</p>
+        <p class="text-muted mb-4">We'll send you a comprehensive guide comparing the top analytics platforms for UK e-commerce businesses, including pricing in GBP and GDPR compliance details.</p>
+        <form id="exitIntentForm" novalidate>
+          <div class="mb-3">
+            <label for="exitIntentEmail" class="form-label visually-hidden">Email address</label>
+            <input type="email" class="form-control form-control-lg" id="exitIntentEmail" placeholder="Enter your email address" required aria-required="true">
+            <div class="invalid-feedback">Please enter a valid email address.</div>
+          </div>
+          <div class="d-grid gap-2">
+            <button type="submit" class="btn btn-primary btn-lg">Send Me the Guide</button>
+          </div>
+          <p class="form-text text-muted mt-3 small">By submitting, you agree to receive our comparison guide and occasional updates. You can unsubscribe at any time.</p>
+        </form>
+      </div>
+      <div class="modal-footer border-0 pt-0">
+        <button type="button" class="btn btn-link text-muted text-decoration-none" data-bs-dismiss="modal">No thanks</button>
+      </div>
+    </div>
+  </div>
+</div>
