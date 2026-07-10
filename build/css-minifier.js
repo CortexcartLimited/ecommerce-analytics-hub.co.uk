@@ -35,6 +35,14 @@ function minifyCss(css, filename) {
     );
   }
 
+  // clean-css reports most syntax issues as warnings rather than errors.
+  // Treat warnings that indicate broken/invalid CSS as errors.
+  if (result.warnings && result.warnings.length > 0) {
+    throw new Error(
+      `CSS syntax error in ${filename}: ${result.warnings.join('; ')}`
+    );
+  }
+
   return result.styles;
 }
 

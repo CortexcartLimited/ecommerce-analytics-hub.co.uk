@@ -46,7 +46,7 @@ Resources:
     Type: AWS::CloudFront::OriginAccessControl
     Properties:
       OriginAccessControlConfig:
-        Name: !Sub '${DomainName}-oac'
+        Name: 'ecommerce-analytics-hub-oac'
         Description: OAC for ecommerce-analytics-hub.co.uk S3 origin
         OriginAccessControlOriginType: s3
         SigningBehavior: always
@@ -87,14 +87,87 @@ Resources:
       DomainValidationOptions:
         - DomainName: !Ref DomainName
           HostedZoneId: !Ref HostedZoneId
-        - DomainName: !Sub '*.${DomainName}'
-          HostedZoneId: !Ref HostedZoneId
       Tags:
         - Key: Project
           Value: ecommerce-analytics-hub
 
   # ============================================================
-  # CloudFront Distribution — CDN with HTTPS and compression
+  # CloudFront Response Headers Policy — HTML documents
+  # Cache-Control: max-age=3600, public + Link preload header
+  # ============================================================
+  HtmlResponseHeadersPolicy:
+    Type: AWS::CloudFront::ResponseHeadersPolicy
+    Properties:
+      ResponseHeadersPolicyConfig:
+        Name: 'ecommerce-analytics-hub-html-response-headers'
+        Comment: 'Cache-Control and Link preload headers for HTML documents'
+        CustomHeadersConfig:
+          Items:
+            - Header: Cache-Control
+              Value: 'max-age=3600, public'
+              Override: true
+            - Header: Link
+              Value: '</css/critical.css>; rel=preload; as=style, <https://cdn.jsdelivr.net>; rel=preconnect'
+              Override: true
+
+  # ============================================================
+  # CloudFront Response Headers Policy — Static Assets (CSS, JS, images)
+  # Cache-Control: max-age=86400, public, immutable
+  # ============================================================
+  StaticAssetsResponseHeadersPolicy:
+    Type: AWS::CloudFront::ResponseHeadersPolicy
+    Properties:
+      ResponseHeadersPolicyConfig:
+        Name: 'ecommerce-analytics-hub-static-assets-response-headers'
+        Comment: 'Long-lived cache for CSS, JS, and image assets'
+        CustomHeadersConfig:
+          Items:
+            - Header: Cache-Control
+              Value: 'max-age=86400, public, immutable'
+              Override: true
+
+  # ============================================================
+  # CloudFront Response Headers Policy — Service Worker
+  # Cache-Control: max-age=0, no-cache (always revalidate)
+  # ============================================================
+  ServiceWorkerResponseHeadersPolicy:
+    Type: AWS::CloudFront::ResponseHeadersPolicy
+    Properties:
+      ResponseHeadersPolicyConfig:
+        Name: 'ecommerce-analytics-hub-service-worker-response-headers'
+        Comment: 'No-cache policy for service-worker.js'
+        CustomHeadersConfig:
+          Items:
+            - Header: Cache-Control
+              Value: 'max-age=0, no-cache'
+              Override: true
+
+  # ============================================================
+  # CloudFront Function — Rewrite subdirectory requests to index.html
+  # Handles /path/ → /path/index.html for S3 static hosting
+  # ============================================================
+  SubdirectoryIndexFunction:
+    Type: AWS::CloudFront::Function
+    Properties:
+      Name: 'ecommerce-analytics-hub-subdir-index'
+      AutoPublish: true
+      FunctionCode: |
+        function handler(event) {
+          var request = event.request;
+          var uri = request.uri;
+          if (uri.endsWith('/')) {
+            request.uri += 'index.html';
+          } else if (!uri.includes('.')) {
+            request.uri += '/index.html';
+          }
+          return request;
+        }
+      FunctionConfig:
+        Comment: 'Rewrite subdirectory URLs to index.html'
+        Runtime: cloudfront-js-2.0
+
+  # ============================================================
+  # CloudFront Distribution — CDN with HTTPS, compression, HTTP/2+3
   # ============================================================
   CloudFrontDistribution:
     Type: AWS::CloudFront::Distribution
@@ -111,11 +184,69 @@ Resources:
             OriginAccessControlId: !Ref CloudFrontOriginAccessControl
             S3OriginConfig:
               OriginAccessIdentity: ''
+        # Service Worker — must always revalidate
+        CacheBehaviors:
+          - PathPattern: '/service-worker.js'
+            TargetOriginId: S3Origin
+            ViewerProtocolPolicy: redirect-to-https
+            Compress: true
+            CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6
+            ResponseHeadersPolicyId: !Ref ServiceWorkerResponseHeadersPolicy
+            AllowedMethods:
+              - GET
+              - HEAD
+            CachedMethods:
+              - GET
+              - HEAD
+          # CSS files — long cache
+          - PathPattern: '/css/*'
+            TargetOriginId: S3Origin
+            ViewerProtocolPolicy: redirect-to-https
+            Compress: true
+            CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6
+            ResponseHeadersPolicyId: !Ref StaticAssetsResponseHeadersPolicy
+            AllowedMethods:
+              - GET
+              - HEAD
+            CachedMethods:
+              - GET
+              - HEAD
+          # JS files — long cache
+          - PathPattern: '/js/*'
+            TargetOriginId: S3Origin
+            ViewerProtocolPolicy: redirect-to-https
+            Compress: true
+            CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6
+            ResponseHeadersPolicyId: !Ref StaticAssetsResponseHeadersPolicy
+            AllowedMethods:
+              - GET
+              - HEAD
+            CachedMethods:
+              - GET
+              - HEAD
+          # Image files — long cache
+          - PathPattern: '/img/*'
+            TargetOriginId: S3Origin
+            ViewerProtocolPolicy: redirect-to-https
+            Compress: true
+            CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6
+            ResponseHeadersPolicyId: !Ref StaticAssetsResponseHeadersPolicy
+            AllowedMethods:
+              - GET
+              - HEAD
+            CachedMethods:
+              - GET
+              - HEAD
+        # Default behavior — HTML documents
         DefaultCacheBehavior:
           TargetOriginId: S3Origin
           ViewerProtocolPolicy: redirect-to-https
           Compress: true
           CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6
+          ResponseHeadersPolicyId: !Ref HtmlResponseHeadersPolicy
+          FunctionAssociations:
+            - EventType: viewer-request
+              FunctionARN: !GetAtt SubdirectoryIndexFunction.FunctionARN
           AllowedMethods:
             - GET
             - HEAD
@@ -164,7 +295,7 @@ Resources:
   ContactFormApi:
     Type: AWS::ApiGateway::RestApi
     Properties:
-      Name: !Sub '${DomainName}-contact-api'
+      Name: 'ecommerce-analytics-hub-contact-api'
       Description: REST API for contact form and email capture submissions
       EndpointConfiguration:
         Types:
@@ -298,7 +429,7 @@ Resources:
   ContactFormFunction:
     Type: AWS::Lambda::Function
     Properties:
-      FunctionName: !Sub '${DomainName}-contact-handler'
+      FunctionName: 'ecommerce-analytics-hub-contact-handler'
       Description: Handles contact form and email capture submissions via SES
       Runtime: nodejs20.x
       Handler: index.handler
@@ -332,7 +463,7 @@ Resources:
   LambdaExecutionRole:
     Type: AWS::IAM::Role
     Properties:
-      RoleName: !Sub '${DomainName}-lambda-role'
+      RoleName: 'ecommerce-analytics-hub-lambda-role'
       AssumeRolePolicyDocument:
         Version: '2012-10-17'
         Statement:
