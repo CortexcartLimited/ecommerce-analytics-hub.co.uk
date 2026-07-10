@@ -9,7 +9,7 @@
 var Analytics = (function () {
   'use strict';
 
-  var _measurementId = 'G-XXXXXXXXXX';
+  var _measurementId = 'G-G71F24LPGE';
   var _initialised = false;
   var _eventQueue = [];
 
@@ -177,3 +177,12 @@ var Analytics = (function () {
     isEnabled: isEnabled
   };
 })();
+
+// Auto-initialise when DOM is ready
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', function () {
+    Analytics.init('G-G71F24LPGE');
+  });
+} else {
+  Analytics.init('G-G71F24LPGE');
+}

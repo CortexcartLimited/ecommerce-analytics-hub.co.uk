@@ -13,7 +13,7 @@ var CookieConsent = (function () {
   'use strict';
 
   var STORAGE_KEY = 'cookieConsent';
-  var GA4_MEASUREMENT_ID = 'G-XXXXXXXXXX';
+  var GA4_MEASUREMENT_ID = 'G-G71F24LPGE';
 
   var bannerEl = null;
   var acceptBtn = null;
@@ -154,3 +154,12 @@ var CookieConsent = (function () {
     reject: reject
   };
 })();
+
+// Auto-initialise when DOM is ready
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', function () {
+    CookieConsent.init();
+  });
+} else {
+  CookieConsent.init();
+}
